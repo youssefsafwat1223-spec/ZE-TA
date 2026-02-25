@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SYSTEM OVERRIDE - YOU ARE HACKED</title>
+    <style>
+        body,
+        html {
+            margin: 0;
+            padding: 0;
+            background-color: #000;
+            color: #ff0000;
+            font-family: 'Courier New', Courier, monospace;
+            overflow: hidden;
+            height: 100%;
+        }
+
+        /* Matrix Rain Canvas */
+        #matrix {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 1;
+            opacity: 1;
+            /* make matrix rain clear */
+        }
+
+        .container {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            text-align: center;
+            padding: 20px;
+        }
+
+        /* Glitch effect for main text */
+        .glitch {
+            font-size: 4rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            position: relative;
+            text-shadow: 0.05em 0 0 #00ffea, -0.025em -0.05em 0 #fe05e1,
+                0.025em 0.05em 0 #ff0000;
+            animation: glitch 500ms infinite;
+            margin-bottom: 10px;
+            direction: ltr;
+            /* keep English hacking text LTR */
+        }
+
+        .glitch span {
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+
+        .glitch span:first-child {
+            animation: glitch 500ms infinite;
+            clip-path: polygon(0 0, 100% 0, 100% 45%, 0 45%);
+            transform: translate(-0.025em, -0.0125em);
+            opacity: 0.8;
+        }
+
+        .glitch span:last-child {
+            animation: glitch 375ms infinite;
+            clip-path: polygon(0 80%, 100% 20%, 100% 100%, 0 100%);
+            transform: translate(0.0125em, 0.025em);
+            opacity: 0.8;
+        }
+
+        @keyframes glitch {
+            0% {
+                text-shadow: 0.05em 0 0 #00ffea, -0.05em -0.025em 0 #fe05e1, -0.025em 0.05em 0 #ff0000;
+            }
+
+            14% {
+                text-shadow: 0.05em 0 0 #00ffea, -0.05em -0.025em 0 #fe05e1, -0.025em 0.05em 0 #ff0000;
+            }
+
+            15% {
+                text-shadow: -0.05em -0.025em 0 #00ffea, 0.025em 0.025em 0 #fe05e1, -0.05em -0.05em 0 #ff0000;
+            }
+
+            49% {
+                text-shadow: -0.05em -0.025em 0 #00ffea, 0.025em 0.025em 0 #fe05e1, -0.05em -0.05em 0 #ff0000;
+            }
+
+            50% {
+                text-shadow: 0.025em 0.05em 0 #00ffea, 0.05em 0 0 #fe05e1, 0 -0.05em 0 #ff0000;
+            }
+
+            99% {
+                text-shadow: 0.025em 0.05em 0 #00ffea, 0.05em 0 0 #fe05e1, 0 -0.05em 0 #ff0000;
+            }
+
+            100% {
+                text-shadow: -0.025em 0 0 #00ffea, -0.025em -0.025em 0 #fe05e1, -0.025em -0.05em 0 #ff0000;
+            }
+        }
+
+        .video-placeholder {
+            width: 100%;
+            max-width: 800px;
+            aspect-ratio: 16 / 9;
+            background: #0a0a0a;
+            border: 2px dashed #ff0000;
+            box-shadow: 0 0 30px rgba(255, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 30px 0;
+            color: #fff;
+            font-size: 1.5rem;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .video-placeholder:hover {
+            box-shadow: 0 0 50px rgba(255, 0, 0, 0.8);
+            border: 2px solid #ff0000;
+        }
+
+        .video-placeholder p {
+            z-index: 2;
+        }
+
+        /* Scanline effect for video container */
+        .video-placeholder::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: repeating-linear-gradient(0deg,
+                    rgba(0, 0, 0, 0.15),
+                    rgba(0, 0, 0, 0.15) 1px,
+                    transparent 1px,
+                    transparent 2px);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .warning-text {
+            color: #ff0000;
+            font-size: 1.2rem;
+            margin-top: 10px;
+            letter-spacing: 2px;
+            min-height: 1.5rem;
+        }
+
+        .playful-text {
+            color: #00ff00;
+            font-size: 1.5rem;
+            margin-top: 40px;
+            opacity: 0;
+            animation: fadeIn 2s forwards;
+            animation-delay: 8s;
+            /* يظهر بعد فترة لكسر الرعب */
+            text-shadow: 0 0 10px #00ff00;
+            background: rgba(0, 0, 0, 0.8);
+            padding: 10px 20px;
+            border-radius: 10px;
+            border: 1px solid #00ff00;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* CRT Screen Scanlines over the whole page */
+        .scanlines {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%,
+                    rgba(0, 0, 0, 0.25) 50%);
+            background-size: 100% 4px;
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        /* Red vignette effect */
+        .vignette {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 9;
+            pointer-events: none;
+        }
+
+        /* Responsive Mobile Styles */
+        @media (max-width: 768px) {
+            .glitch {
+                font-size: 2.2rem;
+                margin-bottom: 20px;
+            }
+
+            h2 {
+                font-size: 1.5rem !important;
+            }
+
+            .video-placeholder {
+                margin: 15px 0;
+                font-size: 1rem;
+                min-height: 200px;
+            }
+
+            .warning-text {
+                font-size: 1rem;
+            }
+        }
+
+        /* Tiny Footer Characters */
+        .tiny-footer {
+            position: fixed;
+            bottom: 5px;
+            left: 0;
+            width: 100vw;
+            text-align: center;
+            font-size: 0.6rem;
+            color: #cc0000;
+            opacity: 0.6;
+            letter-spacing: 5px;
+            z-index: 10;
+            pointer-events: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <canvas id="matrix"></canvas>
+    <div class="scanlines"></div>
+    <div class="vignette"></div>
+
+    <div class="container">
+        <div class="glitch" data-text="YOU ARE HACKED">
+            YOU ARE HACKED
+            <span>YOU ARE HACKED</span>
+            <span>YOU ARE HACKED</span>
+        </div>
+
+        <h2 style="color: #ff0000; text-shadow: 0 0 15px #ff0000; font-size: 2.5rem; margin-top: 5px;">
+            أنت الآن في الدارك ويب
+        </h2>
+
+        <div class="warning-text" id="typing-warning"></div>
+
+        <div class="video-placeholder">
+            <!-- ضع كود الـ iframe الخاص بالفيديو هنا، مثلاً من يوتيوب أو فيديو محلي -->
+            <p>[ مكان مخصص للفيديو الخاص بك - ضع الكود هنا ]</p>
+        </div>
+    </div>
+
+    <!-- الحروف بالعرض في الأسفل -->
+    <div class="tiny-footer">アァカサタナ</div>
+
+    <script>
+        // تأثير مطر الماتريكس (Matrix Rain) معدل ليكون باللون الأحمر القاتم
+        const canvas = document.getElementById('matrix');
+        const ctx = canvas.getContext('2d');
+
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        const alphabet = 'アァカサタナ';
+
+        const fontSize = 24; // تكبير الخط ليكون أوضح
+        const columns = canvas.width / fontSize;
+
+        const rainDrops = [];
+
+        for (let x = 0; x < columns; x++) {
+            rainDrops[x] = 1;
+        }
+
+        const draw = () => {
+            // خلفية نصف شفافة لإعطاء تأثير التلاشي
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            // خط عريض
+            ctx.font = 'bold ' + fontSize + 'px monospace';
+
+            for (let i = 0; i < rainDrops.length; i++) {
+                // اختيار الحرف بالترتيب بدلاً من العشوائية
+                const text = alphabet.charAt((rainDrops[i] - 1) % alphabet.length);
+
+                // جعل بعض الحروف بيضاء والبعض أحمر ساطع
+                ctx.fillStyle = Math.random() > 0.9 ? '#ffffff' : '#ff0000';
+
+                ctx.fillText(text, i * fontSize, rainDrops[i] * fontSize);
+
+                if (rainDrops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                    rainDrops[i] = 0;
+                }
+                rainDrops[i]++;
+            }
+        };
+
+        setInterval(draw, 45);
+
+        // تأثير الكتابة التلقائية للتحذير (Typing Effect)
+        window.onload = () => {
+            const warningText = "تحذير: تم اختراق النظام. جاري تشفير بيانات المخيم...";
+            const element = document.getElementById("typing-warning");
+            element.innerHTML = "";
+            let i = 0;
+
+            // يبدأ الكتابة بعد ثانية من فتح الصفحة
+            setTimeout(() => {
+                const interval = setInterval(() => {
+                    if (i < warningText.length) {
+                        element.innerHTML += warningText.charAt(i);
+                        i++;
+                    } else {
+                        clearInterval(interval);
+                        // جعل النص يومض بعد انتهاء الكتابة
+                        element.style.animation = "glitch 1s infinite";
+                    }
+                }, 100);
+            }, 1000);
+        };
+
+        // التعامل مع تغيير حجم الشاشة
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+    </script>
+</body>
+
+</html>
